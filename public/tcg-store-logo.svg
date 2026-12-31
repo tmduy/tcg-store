@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 180" role="img" aria-labelledby="title">
+  <title id="title">TCG Store</title>
+  <g transform="translate(14 18)">
+    <path d="M18 18 78 4 105 62 78 120 18 104 4 72Z" fill="#ffce51" stroke="#e8ad28" stroke-width="4"/>
+    <path d="M28 70 85 70" stroke="#11233f" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="56" cy="70" r="18" fill="#fff" stroke="#11233f" stroke-width="7"/>
+  </g>
+  <text x="128" y="112" fill="#ff6a3d" font-family="Arial, sans-serif" font-size="68" font-weight="900" letter-spacing="-3">TCG STORE</text>
+</svg>

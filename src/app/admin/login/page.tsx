@@ -1,0 +1,5 @@
+import { loginAction } from "@/app/actions";
+import { BrandLogo } from "@/components/brand-logo";
+import { PasswordInput } from "@/components/password-input";
+
+export default async function Login({searchParams}:{searchParams:Promise<{error?:string}>}){const {error}=await searchParams;return <main className="loginpage"><div className="loginbox"><BrandLogo className="login-logo"/><div className="eyebrow" style={{marginTop:30}}>Khu vực nhân viên</div><h1>Chào mừng trở lại.</h1><p className="quiet">Đăng nhập để quản lý cửa hàng.</p>{error&&<p style={{color:"#c33",fontSize:12}}>Email hoặc mật khẩu không đúng. Vui lòng thử lại.</p>}<form action={loginAction}><div className="formgroup"><label>Email</label><input required name="email" type="email" autoComplete="username"/></div><div className="formgroup"><label>Mật khẩu</label><PasswordInput /></div><button className="btn dark" style={{width:"100%",marginTop:8}}>Đăng nhập</button></form><div className="quiet" style={{marginTop:19}}>Cần quyền truy cập? Liên hệ quản trị viên cửa hàng.</div></div></main>}

@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+prisma/*.db
+.neon
+.vercel
+.env*
+!.env.example

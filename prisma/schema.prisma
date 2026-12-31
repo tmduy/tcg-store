@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum ProductStatus {
+  ACTIVE
+  DRAFT
+  ARCHIVED
+}
+
+enum StockReason {
+  INITIAL
+  RESTOCK
+  CORRECTION
+  DAMAGE
+  RETURN
+  OTHER
+}
+
+model User {
+  id           String              @id @default(cuid())
+  email        String              @unique
+  passwordHash String
+  role         Role                @default(STAFF)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  sessions     Session[]
+  movements    InventoryMovement[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model Product {
+  id                String              @id @default(cuid())
+  sku               String              @unique
+  slug              String              @unique
+  name              String
+  description       String              @default("")
+  category          String
+  setName           String?
+  cardNumber        String?
+  rarity            String?
+  condition         String?
+  language          String              @default("English")
+  psaGrade          Int?
+  currency          String              @default("USD")
+  price             Decimal             @db.Decimal(10, 2)
+  cost              Decimal?            @db.Decimal(10, 2)
+  stock             Int                 @default(0)
+  lowStockThreshold Int                 @default(5)
+  status            ProductStatus       @default(DRAFT)
+  featured          Boolean             @default(false)
+  imageUrl          String?
+  imageUrls         String[]            @default([])
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  movements         InventoryMovement[]
+
+  @@index([status, category])
+  @@index([createdAt])
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model InventoryMovement {
+  id         String      @id @default(cuid())
+  productId  String
+  userId     String?
+  previousQty Int
+  adjustment Int
+  newQty     Int
+  reason     StockReason
+  note       String?
+  createdAt  DateTime    @default(now())
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Restrict)
+  user       User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([productId, createdAt])
+}
